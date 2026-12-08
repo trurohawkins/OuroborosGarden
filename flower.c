@@ -24,7 +24,7 @@ Form *makeFlower() {
 	data->beat = 1;
 	data->cycle = 8;
 	data->lifeTime = 4;
-	data->growth = 1;
+	data->growth = 0.5;
 	data->pull = 0.1;
 	data->loss = 0.02;
 	data->type = randomInt(2);
@@ -69,8 +69,8 @@ bool growFlower(Form *f) {
 	data->stage++;
 	if (data->stage == 1) {
 		Nub *ren = growRenderNub(f, f, renderFlower);
-		data->growth = 1;
-		data->loss = 0.1;
+		//data->growth = 1;
+		data->loss = 0.03;
 		//setStat(f, PULL, 0.5);
 		//setStat(f, BEAT, 30);
 		setStat(f, ROOTS, 0.5);
@@ -83,7 +83,7 @@ bool growFlower(Form *f) {
 			setStat(f, ROOTS, 1);
 			calcFlow(f->pos[0], f->pos[1]);
 			setStat(f, COVER, 0.005);
-			data->loss = 0.05;
+			//data->loss = 0.02;
 		} else if (data->stage == 3) {
 			//changeBio(f->pos[0], f->pos[1], -0.5);
 			setStat(f, COVER, 0.01);

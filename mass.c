@@ -21,6 +21,8 @@ Form *addToMass(Mass *m, int x, int y) {
 			placeForm(m->self, pos[0], pos[1]);
 			return m->self;
 		}
+	} else {
+		debugPrintf("no mass on water\n");
 	}
 	return NULL;
 }

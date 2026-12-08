@@ -4,8 +4,8 @@
 //float dirtDry[3] = {154, 94, 23};
 float dirtDry[3] = {186, 91, 43};
 float dirtWet[3] = {79, 30, 3};
-float intake[2] = {0.02, 0.2};
-float output[2] = {0.05, 0.1};
+float intake[2] = {0.01, 0.2};
+float output[2] = {0.05, 0.08};
 
 int dirtStats = 2;
 #define MAXADDFORMS 4
@@ -63,6 +63,7 @@ void dirtCell(int x, int y) {
 				float *src = getStat(f, SOURCE);
 				if (src) {
 					float added = addEco(x, y, *src);
+					//debugPrintf("adding eco from source: %f added: %f\n", *src, added);
 					//char buff[100];
 					//sprintf(buff, "adding eco from source: %f\n", added);
 					//debugWrite(buff);
@@ -72,11 +73,34 @@ void dirtCell(int x, int y) {
 	}
 }
 
-int dir = 0;
+int dir = -1;
+int spinCycle = 50;
+int spinCounter = 0;
 
 void dirtFlow(void*) {
 	World *w = getWorld();
-	if (dir == 0) {
+	if (dir == -1) {
+		for (int x = 0; x < w->x; x++) {
+			for (int y = 0; y < w->y; y++) {
+				dirtCell(x, y);
+			}
+		}
+		for (int x = w->x-1; x >= 0; x--) {
+			for (int y = w->y-1; y >= 0; y--) {
+				dirtCell(x, y);
+			}
+		}
+		for (int y = 0; y < w->y; y++) {
+			for (int x = 0; x < w->x; x++) {
+				dirtCell(x, y);
+			}
+		}
+		for (int y = 0; y < w->y; y++) {
+			for (int x = 0; x < w->x; x++) {
+				dirtCell(x, y);
+			}
+		}
+	} else if (dir == 0) {
 		for (int x = 0; x < w->x; x++) {
 			for (int y = 0; y < w->y; y++) {
 				dirtCell(x, y);
@@ -89,8 +113,8 @@ void dirtFlow(void*) {
 			}
 		}
 	} else if (dir == 2) {
-			for (int y = 0; y < w->y; y++) {
-		for (int x = 0; x < w->x; x++) {
+		for (int y = 0; y < w->y; y++) {
+			for (int x = 0; x < w->x; x++) {
 				dirtCell(x, y);
 			}
 		}
@@ -101,7 +125,14 @@ void dirtFlow(void*) {
 			}
 		}
 	}
-	dir = (dir + 1) % 4;
+	if (spinCounter < spinCycle) {
+		spinCounter++;
+	} else {
+		spinCounter = 0;
+		if (dir != -1) {
+			dir = (dir + 1) % 4;
+		}
+	}
 }
 
 void spreadEco(Form *from, int x, int y) {
@@ -114,9 +145,9 @@ void spreadEco(Form *from, int x, int y) {
 				float *eco = getStat(to, ECO);
 				if (*source > *eco) {
 					float flow = (*source - *eco) / 2;
-
 					flow = changeEco(to, flow);
-					changeEco(from, -flow);
+					float flowed = changeEco(from, -flow);
+					//debugPrintf("spreading flow: %f, flowed: %f\n", flow, flowed);
 				}
 			}
 		}
@@ -134,7 +165,9 @@ float changeEco(Form *form, float amnt) {
 		if (amnt > 0) {
 			amnt = min(amnt, calcIntake(*eco));
 		} else {
-			amnt = min(amnt, *getStat(form, OUTPUT));
+			//amnt = max(amnt, -calcIntake(*eco));
+			amnt = max(amnt, *getStat(form, OUTPUT) * -1);
+			//amnt = min(amnt, *getStat(form, OUTPUT));
 		}
 		float start = *eco;
 		*eco = clampF(*eco + amnt, 0, maxEco);
@@ -247,7 +280,10 @@ void ecoEvaporation(void *) {
 						 evap = *eco - evapMinimum;
 						 }
 						 */
-					changeEco(dirt, evap);
+					float *eco = getStat(dirt, ECO);
+					float suck = evap * calcIntake(*eco); 
+					*eco = clampF(*eco + suck, 0, maxEco);
+		//diff = max(*eco, start) - min(*eco, start);
 					//}
 				}
 				/*
@@ -264,6 +300,7 @@ void ecoEvaporation(void *) {
 			}
 		}
 	}
+	screenChanged(0, 0);
 }
 
 void calcFlow(int x, int y) {

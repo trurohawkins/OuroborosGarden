@@ -5,6 +5,7 @@
 int plantStats = 3;
 int grassStamps[4];
 int flowerStamps[8];
+Plant *debugPlant = 0;
 
 void initPlants() {
 	grassStamps[0] = createStamp("\u2591", "\u2591");//("\u2261");
@@ -155,15 +156,16 @@ bool lifeCycle(Form *plant) {
 	if (!data) {
 		return true;
 	}
+	bool gotDebug = data == debugPlant;
 	data->life++;
 	if (data->life % data->beat == 0) {
 		// plant loses some eco
 		float *eco = getStat(plant, ECO);
-		if (!drawing) {printf("plant beat %p\n", plant);}
-		if (!drawing) {printf("    starting eco %f\n", *eco);}
+		if (gotDebug) {debugPrintf("plant beat %p\n", plant);}
+		if (gotDebug) {debugPrintf("    starting eco %f\n", *eco);}
 		//if they lose too much they die
 		//if (stage < lifeTime && *eco - loss >= 0) 
-		if (!drawing) {printf("   eco loss %f\n", data->loss);}
+		if (gotDebug) {debugPrintf("   eco loss %f\n", data->loss);}
 		if (*eco - data->loss >= 0) {
 			*eco -= data->loss;
 		} else {
@@ -179,25 +181,25 @@ bool lifeCycle(Form *plant) {
 		Form *soil = checkSoil(x, y);
 		float *soilEco = getStat(soil, ECO);
 		if ((soilEco && equal(*soilEco, 0)) || !soilEco) {
-			if (!drawing) {printf("	soilEco %p: %f\n", soilEco, *soilEco);}
+			if (gotDebug) {debugPrintf("	soilEco %p: %f\n", soilEco, *soilEco);}
 			//return true;
 		}
-		if (!drawing) {printf("     pull: %f\n", data->pull);}
+		if (gotDebug) {debugPrintf("     pull: %f\n", data->pull);}
 		//pulling eco from the surrounding ground
 		float pull = min(data->pull, data->growth - *eco);
-		if (!drawing) {printf("     pull == %f\n", pull);}
+		if (gotDebug) {debugPrintf("     pull == %f\n", pull);}
 		float gather = pullEco(x, y, pull);
 		if (gather > 0) {
-			if (!drawing) {printf("   eco gather %f\n", gather);}
+			if (gotDebug) {debugPrintf("   eco gather %f\n", gather);}
 			*eco = clampF(*eco + gather, 0, 1);
 		}
-		if (!drawing) {printf("     final eco: %f\n", *eco);}
+		if (gotDebug) {debugPrintf("     final eco: %f\n", *eco);}
 		// if they gather enough eco they grow
 		// if they are old enough
-		if (!drawing) {printf("    growth: %f. life: %d >= cycle %d\n", data->growth, data->life, data->cycle);}
+		if (gotDebug) {debugPrintf("    growth: %f. life: %d >= cycle %d\n", data->growth, data->life, data->cycle);}
 		if (*eco >= data->growth && data->life >= data->cycle) {
 			if (!checkStat(x, y, BLOCK)) {
-				if (!drawing) {printf(    "GROW\n");}
+				if (gotDebug) {debugPrintf(    "GROW\n");}
 				if (grow(plant)) {
 					data->life = 0;
 					if (data->stage == 1) {
@@ -267,6 +269,11 @@ bool checkPlant(int x, int y, int plantType) {
 	return dirt && !plant && !water;
 
 }
+
+void setDebugPlant(Plant *plant) {
+	debugPlant = plant;
+}
+
 
 #include "grass.c"
 #include "flower.c"

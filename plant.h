@@ -29,4 +29,4 @@ void plantDie(void *plant);
 
 int inspectPlant(Nub *nub, char *buff, int capacity);
 bool checkPlant(int x, int y, int plantType);
-
+void setDebugPlant(Plant *plant);

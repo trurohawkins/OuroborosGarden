@@ -11,9 +11,22 @@ void makeGarden() {
 	initPlants();
 	setViewDimension(worldX, worldY);
 	setViewPosition(worldX/2, worldY/2);
-	debugWrite("making garden\n");
 	if (!loadNextLevel()) {
-		reloadLevel();
+		if (!reloadLevel()) {
+			makeWorld(worldX, worldY);
+			World *w = getWorld();
+			spawnPos[0] = worldX/2;
+			spawnPos[1] = worldY/2;
+			for (int x = 0; x < w->x; x++) {
+				for (int y = 0; y < w->y; y++) {
+					placeDirt(x, y);
+					if (distance(x, y, spawnPos[0], spawnPos[1]) > 20 - randomInt(4)) {
+						placeWater(x, y);
+					}
+				}
+			}
+			//makeSnake(spawnPos[0], spawnPos[1]);
+		}
 	}
 	startGarden();
 	//setMuteTrack(PLANTSND, true);
@@ -31,9 +44,27 @@ void islandLevel() {
 	World *w = getWorld();
 	spawnPos[0] = worldX/2;
 	spawnPos[1] = worldY/2;
+	for (int x = 0; x < w->x; x++) {
+		for (int y = 0; y < w->y; y++) {
+			if (!checkFormID(x, y, WATER)) {
+				//placeDirt(x, y);
+				if (!checkFormID(x, y, STONE)) {
+					if (randPercent() < grassChance) {
+						placeGrass(x, y);
+					}
+					if (randPercent() < flowerChance) {
+						placeFlower(x, y);
+					}
+				}
+			}
+		}
+	}
+	Form *flower = placeFlower(spawnPos[0], spawnPos[1]);
+	setDebugPlant(getPlant(flower));
+	/*
 	makeCloud();
 	placeCircle(placeClouds, spawnPos[0], spawnPos[1] + 15, 8);
-	debugWrite("level built\n");
+	*/
 	makeSnake(spawnPos[0], spawnPos[1]);
 }
 

@@ -19,7 +19,7 @@ Form *makeFloaty(int type) {
 	}
 	Control *con = makeFormControl(flo);
 	con->actor = makeActor(flo);
-	Action *action = makeAction(0, floatyAction, flo);
+	Action *action = makeAction(0, floatyAction, 0);
 	addAction(con->actor, action);
 	addActor(con->actor);
 

@@ -5,7 +5,7 @@ Mass *water = 0;
 void initWater() {
 	if (!water) {
 		water = makeMass(WATER);
-		initStats(water->self, 1);
+		initStats(water->self, 2);
 		addStat(water->self, SOURCE, waterSource);
 		addStat(water->self, COVER, 1);
 		Nub *ren = growRenderNub(water->self, water, renderWater);

@@ -65,7 +65,6 @@ void makeMenus() {
 	pauseMenu->pos[1] = 0.3f;
 
 	GM.pauseMenu = pauseMenu;
-
 	GM.curMenu = startMenu;
 
 	GM.winScreen = makeMenu(1, 1, 20, 20);
@@ -74,12 +73,23 @@ void makeMenus() {
 	win->func = &loadNewLevel;
 	GM.winScreen->pos[0] = 0.5;
 	GM.winScreen->pos[1] = 0.5;
-	initLevels(3);
+
+	makeDebugger(0.15, 0.5);
+	//setDebugger(true);
+	initLevels(1);
+	makeLevel("level00.bin", islandLevel);
+	//makeLevel("islandNoEco.bin", islandLevel);
+	//makeLevel("test.bin", 0);
+	//makeDebugger(0.5, 0.5);
+	//setDebugger(true);
+	/*
+	//makeLevel("void.bin", 0);
+	makeLevel("level00.bin", baseGardenLevel);
+	makeLevel("glitchLVL.bin", baseGardenLevel);
 	makeLevel("island.bin", islandLevel);
-	//makeLevel("level00.bin", 0);
-	//makeLevel("empty.bin");
 	makeLevel("lvl02.bin", baseGardenLevel);
 	makeLevel("lvl01.bin", baseGardenLevel);
+	*/
 	GM.editor = makeEditor();
 }
 
