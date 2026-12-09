@@ -20,12 +20,13 @@ void makeGarden() {
 			for (int x = 0; x < w->x; x++) {
 				for (int y = 0; y < w->y; y++) {
 					placeDirt(x, y);
-					if (distance(x, y, spawnPos[0], spawnPos[1]) > 20 - randomInt(4)) {
-						placeWater(x, y);
+					//if (distance(x, y, spawnPos[0], spawnPos[1]) > 20 - randomInt(4)) {
+					if (abs(x - spawnPos[0]) > 10 || abs(y - spawnPos[1]) > 10) {
+						//placeWater(x, y);
 					}
 				}
 			}
-			//makeSnake(spawnPos[0], spawnPos[1]);
+			makeSnake(spawnPos[0], spawnPos[1]);
 		}
 	}
 	startGarden();

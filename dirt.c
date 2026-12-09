@@ -4,7 +4,7 @@
 //float dirtDry[3] = {154, 94, 23};
 float dirtDry[3] = {186, 91, 43};
 float dirtWet[3] = {79, 30, 3};
-float intake[2] = {0.01, 0.2};
+float intake[2] = {0.05, 0.3};//{0.01, 0.2};
 float output[2] = {0.05, 0.08};
 
 int dirtStats = 2;
@@ -50,7 +50,7 @@ void dirtCell(int x, int y) {
 			if (f->id == DIRT) {
 				float *eco = getStat(f, ECO);
 				if (eco && !equal(*eco, 0)) {
-					int start = 0;//randomInt(4);
+					int start = randomInt(4);
 					for (int j = 0; j < 4; j++) {
 						int p[2] = {x, y};
 						int index = (start + j) % 4;
@@ -90,16 +90,18 @@ void dirtFlow(void*) {
 				dirtCell(x, y);
 			}
 		}
+		/*
 		for (int y = 0; y < w->y; y++) {
 			for (int x = 0; x < w->x; x++) {
 				dirtCell(x, y);
 			}
 		}
-		for (int y = 0; y < w->y; y++) {
-			for (int x = 0; x < w->x; x++) {
+		for (int y = w->y-1; y >= 0; y--) {
+			for (int x = w->x-1; x >= 0; x--) {
 				dirtCell(x, y);
 			}
 		}
+		*/
 	} else if (dir == 0) {
 		for (int x = 0; x < w->x; x++) {
 			for (int y = 0; y < w->y; y++) {
@@ -119,8 +121,8 @@ void dirtFlow(void*) {
 			}
 		}
 	} else if (dir == 3) {
-			for (int y = w->y-1; y >= 0; y--) {
-		for (int x = w->x-1; x >= 0; x--) {
+		for (int y = w->y-1; y >= 0; y--) {
+			for (int x = w->x-1; x >= 0; x--) {
 				dirtCell(x, y);
 			}
 		}

@@ -3,7 +3,7 @@ int worldX = 41;
 int worldY = 41;
 
 //sound/event intervals
-const float spd = 0.6;//0.6;
+const float spd = 0.6;
 float moveInterval = 1.0 * spd;
 float plantsInterval = 1.0 * spd;
 float spreadInterval = 4.0 * spd;
@@ -23,7 +23,7 @@ int heatRhythmLen = 2;
 
 // soil
 int maxEco = 1;
-float evaporation = 2.1;//1.62;
+float evaporation = 1;//.9;//1.62;
 float evapMinimum = 0.05;
 float rainAmount = 5.0;//0.05;
 float spreadDither = 0.005;
@@ -34,7 +34,7 @@ int baseSnake = 8;
 int deadSnake = 2;
 int fullStomach = 3;
 int deathEco = 5;
-float ecoTrail = 3.0f;
+float ecoTrail = 2.0f;
 float plantTrail = 0.03;
 //plants
 float grassChance = 0;//.65f;

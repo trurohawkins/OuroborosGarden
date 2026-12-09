@@ -77,8 +77,9 @@ void makeMenus() {
 	makeDebugger(0.15, 0.5);
 	//setDebugger(true);
 	initLevels(1);
-	makeLevel("level00.bin", islandLevel);
-	//makeLevel("islandNoEco.bin", islandLevel);
+	//makeLevel("level00.bin", islandLevel);
+	makeLevel("desert.bin", islandLevel);
+	//makeLevel("islandNoEco01.bin", islandLevel);
 	//makeLevel("test.bin", 0);
 	//makeDebugger(0.5, 0.5);
 	//setDebugger(true);

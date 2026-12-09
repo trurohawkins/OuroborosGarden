@@ -4,7 +4,7 @@ uint64_t lastTime = 0;
 int snakeCount = 0;
 int staggerTime = 20;
 float fullBodyEco = 20;
-float ecoSuck = 3;
+float ecoSuck = 6;
 
 // head: 0 - 3
 // butt: 4 - 7
