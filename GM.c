@@ -40,7 +40,7 @@ void makeMenus() {
 
 	Button *exit = getButton(startMenu, 0, 0);
 	nameButton(exit, "exit");
-	exit->func = &exitGame;
+	exit->func = &exitCoreLoop;
 	selectButton(startMenu, 0, 1);
 	startMenu->pos[0] = 0.48f;
 	startMenu->pos[1] = 0.48f;
@@ -78,8 +78,8 @@ void makeMenus() {
 	//setDebugger(true);
 	initLevels(1);
 	//makeLevel("level00.bin", islandLevel);
-	makeLevel("desert.bin", islandLevel);
-	//makeLevel("islandNoEco01.bin", islandLevel);
+	//makeLevel("desert.bin", islandLevel);
+	makeLevel("islandNoEco01.bin", islandLevel);
 	//makeLevel("test.bin", 0);
 	//makeDebugger(0.5, 0.5);
 	//setDebugger(true);
@@ -183,7 +183,7 @@ void pauseGame(void *gm, float val) {
 	if (val == 1) {
 		GameMaster *GM = gm;
 		if (GM->curMenu == GM->startMenu) {
-			exitGame();
+			exitCoreLoop();
 		} else if (GM->curMenu == NULL) {
 			if (!GM->editor->on) {
 				toggleGamePause();

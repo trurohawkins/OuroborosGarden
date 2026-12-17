@@ -62,10 +62,8 @@ void islandLevel() {
 	}
 	Form *flower = placeFlower(spawnPos[0], spawnPos[1]);
 	setDebugPlant(getPlant(flower));
-	/*
 	makeCloud();
 	placeCircle(placeClouds, spawnPos[0], spawnPos[1] + 15, 8);
-	*/
 	makeSnake(spawnPos[0], spawnPos[1]);
 }
 

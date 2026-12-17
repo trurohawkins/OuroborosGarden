@@ -37,7 +37,7 @@ int deathEco = 5;
 float ecoTrail = 2.0f;
 float plantTrail = 0.03;
 //plants
-float grassChance = 0;//.65f;
+float grassChance = 0.65f;
 float flowerChance = 0.02;
 
 //Form IDs
